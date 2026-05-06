@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('proposal_feedbacks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('proposal_id')->constrained('proposals')->onDelete('cascade');
+            $table->foreignId('supervisor_id')->constrained('users')->onDelete('cascade');
+            $table->text('comments');
+            $table->enum('action', ['approve', 'reject', 'revise']);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('proposal_feedbacks');
+    }
+};
