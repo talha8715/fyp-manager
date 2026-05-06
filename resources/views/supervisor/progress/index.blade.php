@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Team Progress')
-@section('header', 'Team Progress Tracking')
 
 @section('content')
 @if($teams->count())

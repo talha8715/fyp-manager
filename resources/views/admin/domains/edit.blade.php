@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Edit Domain')
-@section('header', 'Edit Domain: ' . $domain->name)
 
 @section('content')
 <div class="card">

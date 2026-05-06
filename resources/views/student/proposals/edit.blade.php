@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Edit Proposal')
-@section('header', 'Edit Project Proposal')
 
 @section('content')
 <div class="row justify-content-center">

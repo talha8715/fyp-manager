@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Upload Document')
-@section('header', 'Upload Document')
 
 @section('content')
 <div class="row justify-content-center">

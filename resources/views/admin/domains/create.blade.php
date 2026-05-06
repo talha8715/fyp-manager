@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Create Domain')
-@section('header', 'Create Project Domain')
 
 @section('content')
 <div class="card">

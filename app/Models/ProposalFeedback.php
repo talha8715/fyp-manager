@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProposalFeedback extends Model
 {
+    protected $table = 'proposal_feedbacks';
+
     protected $fillable = ['proposal_id', 'supervisor_id', 'comments', 'action'];
 
     public function proposal(): BelongsTo

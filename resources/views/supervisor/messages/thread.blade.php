@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Thread with ' . $otherUser->name)
-@section('header', 'Conversation with ' . $otherUser->name)
 
 @section('content')
 <div class="card">

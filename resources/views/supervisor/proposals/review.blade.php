@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Review Proposal')
-@section('header', 'Review Proposal — ' . $proposal->title)
 
 @section('content')
 <div class="row g-4">

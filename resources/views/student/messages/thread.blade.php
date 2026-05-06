@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Conversation')
-@section('header', 'Conversation with ' . $otherUser->name)
 
 @section('content')
 <div class="row justify-content-center">

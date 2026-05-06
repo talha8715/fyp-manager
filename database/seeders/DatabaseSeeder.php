@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             ProjectDomainSeeder::class,
             SemesterSeeder::class,
+            SampleDataSeeder::class,
         ]);
     }
 }

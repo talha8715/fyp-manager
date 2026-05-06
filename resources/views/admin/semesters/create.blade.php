@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Create Semester')
-@section('header', 'Create Semester')
 
 @section('content')
 <div class="card">

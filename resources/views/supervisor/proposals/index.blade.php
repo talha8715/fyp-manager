@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Proposals')
-@section('header', 'Team Proposals')
 
 @section('content')
 @if($proposals->count())

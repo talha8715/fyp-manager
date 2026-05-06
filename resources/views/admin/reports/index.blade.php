@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('title', 'Reports')
-@section('header', 'Reports & Analytics')
 @section('content')
 
 {{-- Summary Cards --}}

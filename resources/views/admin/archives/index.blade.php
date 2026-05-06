@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('title', 'Archives')
-@section('header', 'Project Archives')
 @section('content')
 
 {{-- Filters --}}

@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Create Deadline')
-@section('header', 'Create Deadline')
 
 @section('content')
 <div class="card mx-auto" style="max-width:600px;">

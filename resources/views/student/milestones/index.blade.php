@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Milestones')
-@section('header', 'Project Milestones')
 
 @section('content')
 @if(!$team)

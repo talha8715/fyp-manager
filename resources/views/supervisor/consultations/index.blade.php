@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Consultation Slots')
-@section('header', 'Consultation Slots')
 
 @section('content')
 <div class="row g-4">

@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Project Domains')
-@section('header', 'Project Domains')
 
 @section('content')
 <div class="d-flex justify-content-end mb-3">

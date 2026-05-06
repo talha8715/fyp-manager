@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Edit User')
-@section('header', 'Edit User: ' . $user->name)
 
 @section('content')
 <div class="card">

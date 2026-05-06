@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Team Details')
-@section('header', 'Team Progress — ' . $team->name)
 
 @section('content')
 <div class="row g-4">

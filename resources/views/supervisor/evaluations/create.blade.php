@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Add Evaluation')
-@section('header', 'Add Evaluation')
 
 @section('content')
 <div class="row justify-content-center">

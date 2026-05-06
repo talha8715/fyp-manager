@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Semesters')
-@section('header', 'Manage Semesters')
 
 @section('content')
 <div class="d-flex justify-content-end mb-3">

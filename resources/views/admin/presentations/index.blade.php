@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Presentations')
-@section('header', 'Manage Presentations')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">

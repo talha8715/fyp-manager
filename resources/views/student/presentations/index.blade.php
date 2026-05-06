@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Presentations')
-@section('header', 'Scheduled Presentations')
 
 @section('content')
 @if(!$team)

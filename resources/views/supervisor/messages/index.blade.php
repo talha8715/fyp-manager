@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Messages')
-@section('header', 'Messages')
 
 @section('content')
 <div class="row g-4">

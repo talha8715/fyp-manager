@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('title', 'Allocations')
-@section('header', 'Team & Supervisor Allocation')
 @section('content')
 
 @if($activeSemester)
