@@ -1,59 +1,219 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# VUFYPMS — Virtual University FYP Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based platform that automates the entire Final Year Project lifecycle at the Virtual University of Pakistan — from team formation and proposal review to milestone tracking, evaluation, and public project showcase.
 
-## About Laravel
+## Table of Contents
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [VUFYPMS — Virtual University FYP Management System](#vufypms--virtual-university-fyp-management-system)
+  - [Table of Contents](#table-of-contents)
+  - [Features](#features)
+  - [Tech Stack](#tech-stack)
+  - [Setup Guide](#setup-guide)
+    - [Option A — Laragon (Recommended)](#option-a--laragon-recommended)
+    - [Option B — Manual Setup](#option-b--manual-setup)
+  - [Default Credentials](#default-credentials)
+  - [User Roles](#user-roles)
+  - [Documentation](#documentation)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Features
 
-## Learning Laravel
+| Role | Capabilities |
+|---|---|
+| **Admin** | Manage users, semesters, domains, milestones, deadlines, announcements, presentations, allocations, reports |
+| **Supervisor** | Review proposals, track team progress, manage consultations, evaluate teams, message students |
+| **Student** | Form teams, submit proposals, upload documents, track milestones, message supervisors, view evaluations |
+| **Public** | Browse published announcements and approved projects without login |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech Stack
 
-## Laravel Sponsors
+| Layer | Technology |
+|---|---|
+| Language | PHP 8.2+ |
+| Framework | Laravel 12 |
+| Database | MySQL 8.0 |
+| Frontend | Bootstrap 5.3.3, Bootstrap Icons 1.11.3 |
+| Font | Inter (Google Fonts) |
+| Auth | Laravel Breeze (session-based) |
+| Templates | Blade |
+| ORM | Eloquent |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Setup Guide
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Option A — Laragon (Recommended)
 
-## Contributing
+[Laragon](https://laragon.org) bundles Apache, PHP, MySQL, and Composer in one portable stack — the fastest way to run VUFYPMS locally.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**1. Install Laragon**
 
-## Code of Conduct
+Download and install **Laragon Full** (≥ 6.0) from [laragon.org/download](https://laragon.org/download).  
+It ships with PHP 8.x, MySQL 8, Apache, and Composer out of the box.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**2. Place the project**
 
-## Security Vulnerabilities
+Clone or copy the project into Laragon's `www` folder:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
+C:\laragon\www\fyp-manager\
+```
 
-## License
+Laragon auto-detects it and creates a virtual host at **http://fyp-manager.test**
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**3. Install PHP dependencies**
+
+Right-click the Laragon tray icon → **Terminal**, then:
+
+```bash
+cd C:/laragon/www/fyp-manager
+composer install
+```
+
+**4. Configure environment**
+
+```bash
+copy .env.example .env
+php artisan key:generate
+```
+
+Open `.env` and set your database name (leave `DB_USERNAME=root` and `DB_PASSWORD=` blank — Laragon's MySQL default has no password):
+
+```env
+APP_NAME="VUFYPMS"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://fyp-manager.test
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=fyp_manager
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+**5. Create the database and run migrations**
+
+The following command automatically creates the database if it does not exist, then runs all migrations and seeds the required data:
+
+```bash
+php artisan migrate --seed
+```
+
+> Laravel will prompt: `The database 'fyp_manager' does not exist. Would you like to create it? (yes/no)` — type **yes** and press Enter.
+
+This seeds:
+- 3 roles (admin, supervisor, student)
+- 1 admin account + project domains + an initial active semester
+
+**6. Create storage symlink**
+
+```bash
+php artisan storage:link
+```
+
+**7. Open the app**
+
+Start Laragon (click **Start All**), then visit **http://fyp-manager.test** in your browser.
+
+---
+
+### Option B — Manual Setup
+
+Use this if you are running Linux/macOS or have PHP, Composer, and MySQL installed manually.
+
+**1. Clone and install dependencies**
+
+```bash
+git clone <repository-url> fyp-manager
+cd fyp-manager
+composer install
+```
+
+**2. Configure environment**
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Edit `.env` with your database credentials:
+
+```env
+APP_NAME="VUFYPMS"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=fyp_manager
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
+
+**3. Run migrations**
+
+```bash
+php artisan migrate --seed
+```
+
+If the database does not exist yet, Laravel will ask:
+> `The database 'fyp_manager' does not exist. Would you like to create it? (yes/no)`
+
+Type **yes**. The database, all 18 tables, and required seed data are created automatically.
+
+**4. Create storage symlink**
+
+```bash
+php artisan storage:link
+```
+
+**5. Start the development server**
+
+```bash
+php artisan serve
+```
+
+The application will be accessible at **http://localhost:8000**
+
+> **Production deployment:** Point your web server document root to the `public/` directory and set `APP_ENV=production`, `APP_DEBUG=false` in `.env`.
+
+---
+
+## Default Credentials
+
+After running `php artisan migrate --seed` the following admin account is created:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@fyp-manager.com | password |
+
+> Change the admin password immediately after first login. Additional supervisor and student accounts are created by the admin through the User Management panel.
+
+> Never deploy with the default password.
+
+---
+
+## User Roles
+
+| Role | Entry Point |
+|---|---|
+| Admin | `/admin/dashboard` |
+| Supervisor | `/supervisor/dashboard` |
+| Student | `/student/dashboard` |
+
+The `/dashboard` route redirects automatically based on the authenticated user's role.
+
+---
+
+## Documentation
+
+| Document | Location |
+|---|---|
+| Architecture overview | [ARCHITECTURE.md](ARCHITECTURE.md) |
