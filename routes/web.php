@@ -82,6 +82,9 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')
     // Milestones
     Route::get('/milestones', [Student\MilestoneController::class, 'index'])->name('milestones.index');
 
+    // Consultations (read-only)
+    Route::get('/consultations', [Student\ConsultationController::class, 'index'])->name('consultations.index');
+
     // Messages
     Route::get('/messages', [Student\MessageController::class, 'index'])->name('messages.index');
     Route::post('/messages', [Student\MessageController::class, 'store'])->name('messages.store');
@@ -119,6 +122,9 @@ Route::middleware(['auth', 'role:supervisor'])->prefix('supervisor')->name('supe
     Route::post('/consultations', [Supervisor\ConsultationController::class, 'store'])->name('consultations.store');
     Route::delete('/consultations/{slot}', [Supervisor\ConsultationController::class, 'destroy'])->name('consultations.destroy');
     Route::post('/consultations/{slot}/toggle', [Supervisor\ConsultationController::class, 'toggleAvailability'])->name('consultations.toggle');
+
+    // Presentations (read-only)
+    Route::get('/presentations', [Supervisor\PresentationController::class, 'index'])->name('presentations.index');
 
     // Evaluations
     Route::get('/evaluations', [Supervisor\EvaluationController::class, 'index'])->name('evaluations.index');

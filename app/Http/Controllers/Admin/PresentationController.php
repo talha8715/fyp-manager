@@ -55,7 +55,7 @@ class PresentationController extends Controller
                 PresentationPanel::create([
                     'presentation_id' => $presentation->id,
                     'supervisor_id' => $supervisorId,
-                    'role' => 'panelist',
+                    'role' => 'member',
                 ]);
             }
         }
@@ -97,7 +97,7 @@ class PresentationController extends Controller
                 PresentationPanel::create([
                     'presentation_id' => $presentation->id,
                     'supervisor_id' => $supervisorId,
-                    'role' => 'panelist',
+                    'role' => 'member',
                 ]);
             }
         }

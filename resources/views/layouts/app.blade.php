@@ -268,6 +268,9 @@
                     <a href="{{ route('supervisor.consultations.index') }}" class="nav-link {{ request()->routeIs('supervisor.consultations.*') ? 'active' : '' }}">
                         <i class="bi bi-calendar-check"></i> Meetings
                     </a>
+                    <a href="{{ route('supervisor.presentations.index') }}" class="nav-link {{ request()->routeIs('supervisor.presentations.*') ? 'active' : '' }}">
+                        <i class="bi bi-easel"></i> Presentations
+                    </a>
                     <a href="{{ route('supervisor.evaluations.index') }}" class="nav-link {{ request()->routeIs('supervisor.evaluations.*') ? 'active' : '' }}">
                         <i class="bi bi-clipboard-check"></i> Evaluations
                     </a>
@@ -291,6 +294,9 @@
                     </a>
                     <a href="{{ route('student.milestones.index') }}" class="nav-link {{ request()->routeIs('student.milestones.*') ? 'active' : '' }}">
                         <i class="bi bi-flag"></i> Milestones
+                    </a>
+                    <a href="{{ route('student.consultations.index') }}" class="nav-link {{ request()->routeIs('student.consultations.*') ? 'active' : '' }}">
+                        <i class="bi bi-calendar-week"></i> Consultations
                     </a>
                     <a href="{{ route('student.messages.index') }}" class="nav-link {{ request()->routeIs('student.messages.*') ? 'active' : '' }}">
                         <i class="bi bi-chat-dots"></i> Messages
@@ -397,6 +403,7 @@
         </footer>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function toggleSidebar() {

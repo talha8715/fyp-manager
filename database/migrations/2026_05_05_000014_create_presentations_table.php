@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('team_id')->constrained('teams')->onDelete('cascade');
             $table->foreignId('semester_id')->constrained('semesters')->onDelete('cascade');
-            $table->enum('type', ['proposal_defense', 'progress', 'final_defense']);
+            $table->enum('type', ['proposal_defense', 'progress_review', 'final_defense']);
             $table->dateTime('scheduled_at');
             $table->string('venue_or_link')->nullable();
             $table->timestamps();

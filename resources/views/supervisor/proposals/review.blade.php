@@ -56,9 +56,12 @@
             <div class="card-header">Related Documents</div>
             <ul class="list-group list-group-flush">
                 @foreach($proposal->documents as $doc)
-                <li class="list-group-item d-flex justify-content-between">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
                     <span>{{ $doc->original_name }} (v{{ $doc->version }})</span>
-                    <span class="badge bg-info">{{ ucfirst(str_replace('_', ' ', $doc->type)) }}</span>
+                    <span>
+                        <span class="badge bg-info">{{ ucfirst(str_replace('_', ' ', $doc->type)) }}</span>
+                        <a href="{{ route('supervisor.progress.downloadDocument', $doc) }}" class="btn btn-sm btn-outline-success ms-2">Download</a>
+                    </span>
                 </li>
                 @endforeach
             </ul>
